@@ -1,0 +1,35 @@
+{
+  "login_event": {
+    "user_id": "demo-user-001",
+    "timestamp": "2026-03-21T02:15:00Z",
+    "device_id": "device-445",
+    "device_type": "laptop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_country": "NL",
+    "city": "Amsterdam",
+    "login_success": true,
+    "failed_attempts_before_success": 5,
+    "is_new_device": true,
+    "is_new_location": true,
+    "vpn_or_tor_flag": true,
+    "impossible_travel_flag": true,
+    "hour_of_day": 2
+  },
+  "account_context": {
+    "user_id": "demo-user-001",
+    "account_age_days": 640,
+    "trusted_devices": 2,
+    "avg_login_hour": 9,
+    "prior_password_resets": 1,
+    "prior_mfa_changes": 0
+  },
+  "post_login_actions": {
+    "password_change": false,
+    "mfa_disable_attempt": true,
+    "email_change": true,
+    "sensitive_action_attempt": true,
+    "password_reset_before_login": false
+  }
+}
+

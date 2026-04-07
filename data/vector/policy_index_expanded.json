@@ -1,0 +1,938 @@
+[
+  {
+    "chunk_id": "msft_entra_risk_detections_01",
+    "text": "Microsoft Entra documents sign-in risk detections relevant to account takeover review, including unfamiliar sign-in properties, malicious IP address, password spray, impossible travel, new country or region, and activity from anonymous IP address. These detections are suitable for mapping suspicious login signals into policy-grounded actions and analyst explanations.",
+    "doc_type": "policy",
+    "source": "Microsoft Entra",
+    "title": "Microsoft Entra ID Protection risk detections",
+    "url": "https://learn.microsoft.com/en-us/entra/architecture/security-operations-user-accounts",
+    "section": "Risk detections overview",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "entra",
+      "id_protection",
+      "risk_detections",
+      "identity",
+      "login_risk"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "force_password_reset"
+    ],
+    "candidate_actions": [
+      "require_mfa",
+      "force_password_reset",
+      "block_or_lock",
+      "escalate_review"
+    ],
+    "signals": [
+      "unfamiliar_signin_properties",
+      "malicious_ip",
+      "password_spray",
+      "impossible_travel",
+      "new_country_region",
+      "anonymous_ip"
+    ],
+    "signal_tags": [
+      "impossible_travel",
+      "vpn_or_tor"
+    ]
+  },
+  {
+    "chunk_id": "msft_entra_investigate_01",
+    "text": "Microsoft Entra describes risk investigation and remediation flows that help determine whether a sign-in or user is safe, compromised, or requires action. The documented remediation ladder supports confirming safe activity, requiring multifactor authentication, forcing password reset, or blocking access depending on risk severity and evidence.",
+    "doc_type": "policy",
+    "source": "Microsoft Entra",
+    "title": "Investigate risk with Microsoft Entra ID Protection",
+    "url": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk",
+    "section": "Remediation workflow",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "entra",
+      "investigation",
+      "remediation",
+      "identity_protection"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "force_password_reset"
+    ],
+    "candidate_actions": [
+      "confirm_safe",
+      "require_mfa",
+      "force_password_reset",
+      "block_or_lock",
+      "escalate_review"
+    ],
+    "signals": [
+      "sign_in_risk",
+      "user_risk",
+      "suspicious_login"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "msft_entra_smart_lockout_01",
+    "text": "Microsoft Entra recommends Smart Lockout to protect against password guessing and brute-force attempts. It distinguishes sign-ins from familiar legitimate users from attacker traffic and warns that thresholds above ten attempts provide insufficient protection against automated password spray attacks.",
+    "doc_type": "policy",
+    "source": "Microsoft Entra",
+    "title": "Protect identities and secrets",
+    "url": "https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities",
+    "section": "Smart lockout",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "entra",
+      "smart_lockout",
+      "password_spray",
+      "brute_force",
+      "zero_trust"
+    ],
+    "action_tags": [
+      "temporary_lock",
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "temporary_lock",
+      "monitor",
+      "require_mfa"
+    ],
+    "signals": [
+      "failed_attempts",
+      "password_spray",
+      "brute_force"
+    ],
+    "signal_tags": [
+      "failed_attempts"
+    ]
+  },
+  {
+    "chunk_id": "msft_password_spray_01",
+    "text": "Microsoft\u2019s incident-response guidance for password spray attacks emphasizes identifying repeated low-and-slow authentication attempts across many accounts, investigating affected users, and taking remediation actions to protect accounts and contain further risk.",
+    "doc_type": "policy",
+    "source": "Microsoft Security",
+    "title": "Password spray investigation",
+    "url": "https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-password-spray",
+    "section": "Incident response guidance",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "critical",
+    "retrieval_tags": [
+      "microsoft",
+      "password_spray",
+      "incident_response",
+      "spray_attack"
+    ],
+    "action_tags": [
+      "force_password_reset",
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "force_password_reset",
+      "block_or_lock",
+      "escalate_review",
+      "require_mfa"
+    ],
+    "signals": [
+      "password_spray",
+      "repeated_failed_attempts",
+      "multi_account_attack"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "owasp_authn_01",
+    "text": "OWASP recommends reauthentication after risk events such as unusual login patterns, account recovery, or sensitive account changes. This supports step-up authentication for suspicious sign-ins, new devices, unusual locations, or post-login actions like password or email changes.",
+    "doc_type": "policy",
+    "source": "OWASP",
+    "title": "OWASP Authentication Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "section": "Reauthentication after risk events",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "owasp",
+      "authentication",
+      "reauthentication",
+      "step_up_auth"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "require_mfa",
+      "reauthenticate",
+      "session_review"
+    ],
+    "signals": [
+      "new_device",
+      "new_location",
+      "unusual_login_pattern",
+      "account_recovery",
+      "password_change",
+      "email_change"
+    ],
+    "signal_tags": [
+      "new_device",
+      "new_location"
+    ]
+  },
+  {
+    "chunk_id": "owasp_authn_lockout_01",
+    "text": "OWASP recommends protecting authentication endpoints with login throttling, account lockout, and defenses that slow automated guessing. These controls should reduce brute-force and credential-stuffing risk without creating easy denial-of-service conditions for real users.",
+    "doc_type": "policy",
+    "source": "OWASP",
+    "title": "OWASP Authentication Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "section": "Login throttling and lockout",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "owasp",
+      "authentication",
+      "lockout",
+      "throttling",
+      "credential_stuffing"
+    ],
+    "action_tags": [
+      "temporary_lock"
+    ],
+    "candidate_actions": [
+      "temporary_lock",
+      "rate_limit",
+      "captcha_or_challenge",
+      "monitor"
+    ],
+    "signals": [
+      "failed_attempts",
+      "credential_stuffing",
+      "brute_force"
+    ],
+    "signal_tags": [
+      "failed_attempts"
+    ]
+  },
+  {
+    "chunk_id": "owasp_session_01",
+    "text": "OWASP session guidance links suspicious login events to follow-up session controls. After a risky sign-in or account change, applications should consider reauthentication, session review, and session invalidation or revocation where appropriate to reduce post-compromise persistence.",
+    "doc_type": "policy",
+    "source": "OWASP",
+    "title": "OWASP Session Management Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "section": "Session review after risk events",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "owasp",
+      "session_management",
+      "session_revocation",
+      "reauthentication"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "force_password_reset"
+    ],
+    "candidate_actions": [
+      "reauthenticate",
+      "revoke_sessions",
+      "force_password_reset"
+    ],
+    "signals": [
+      "risky_login",
+      "password_change",
+      "email_change",
+      "mfa_change"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "owasp_mfa_01",
+    "text": "OWASP states that MFA is one of the strongest defenses against password-based account compromise, including brute-force, credential-stuffing, and password-spraying attacks. MFA is therefore an appropriate default remediation when signals are concerning but not strong enough to justify an immediate lockout.",
+    "doc_type": "policy",
+    "source": "OWASP",
+    "title": "OWASP Multifactor Authentication Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+    "section": "MFA against password attacks",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "owasp",
+      "mfa",
+      "credential_stuffing",
+      "password_spray"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "require_mfa",
+      "step_up_auth"
+    ],
+    "signals": [
+      "credential_stuffing",
+      "password_spray",
+      "brute_force",
+      "suspicious_login"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "nist_63b_01",
+    "text": "NIST SP 800-63B requires verifiers to implement rate limiting or equivalent throttling when authentication failures occur. This supports policy logic for repeated failed attempts, brute-force resistance, and controls that should be tied to the subscriber account rather than relying only on source-IP blocking.",
+    "doc_type": "policy",
+    "source": "NIST",
+    "title": "NIST SP 800-63B",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "section": "Failed-attempt throttling",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "nist",
+      "800_63b",
+      "throttling",
+      "rate_limit",
+      "failed_attempts"
+    ],
+    "action_tags": [
+      "temporary_lock"
+    ],
+    "candidate_actions": [
+      "temporary_lock",
+      "rate_limit",
+      "monitor"
+    ],
+    "signals": [
+      "failed_attempts",
+      "brute_force",
+      "password_spray"
+    ],
+    "signal_tags": [
+      "failed_attempts"
+    ]
+  },
+  {
+    "chunk_id": "nist_63b_02",
+    "text": "NIST identifies phishing-resistant authenticators as the strongest option for reducing compromise from phishing and replay-style attacks. For privileged or high-risk accounts, phishing-resistant MFA should be preferred over weaker second factors where feasible.",
+    "doc_type": "policy",
+    "source": "NIST",
+    "title": "NIST SP 800-63B",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+    "section": "Phishing-resistant MFA",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "nist",
+      "phishing_resistant_mfa",
+      "authenticators",
+      "security_keys"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "require_mfa",
+      "require_phishing_resistant_mfa",
+      "escalate_review"
+    ],
+    "signals": [
+      "privileged_account",
+      "high_risk_user",
+      "phishing_risk"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "nist_63b_03",
+    "text": "NIST applies throttling and lifecycle controls to recovery codes and authenticator events such as binding or recovery. This is useful for policies involving account recovery, authenticator rebinding, and elevated scrutiny when a risky login is followed by recovery or factor changes.",
+    "doc_type": "policy",
+    "source": "NIST",
+    "title": "Authenticator Event Management - NIST",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b/events/",
+    "section": "Recovery and rebinding controls",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "nist",
+      "recovery",
+      "rebinding",
+      "account_recovery",
+      "authenticator_lifecycle"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "reauthenticate",
+      "require_mfa",
+      "escalate_review",
+      "temporary_hold"
+    ],
+    "signals": [
+      "account_recovery",
+      "authenticator_rebinding",
+      "mfa_change"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "google_account_suspicious_01",
+    "text": "Google\u2019s suspicious-sign-in guidance tells users to review recent security events, inspect unfamiliar locations or devices, and secure the account if the activity is not recognized. This supports user-confirmation flows and device/location review when an unfamiliar sign-in is detected.",
+    "doc_type": "policy",
+    "source": "Google Account Help",
+    "title": "Suspicious sign in prevented",
+    "url": "https://support.google.com/accounts/answer/6063333?hl=en",
+    "section": "User review of recent security events",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "google",
+      "suspicious_sign_in",
+      "recent_security_events",
+      "device_review"
+    ],
+    "action_tags": [
+      "force_password_reset"
+    ],
+    "candidate_actions": [
+      "user_confirm",
+      "force_password_reset",
+      "review_devices"
+    ],
+    "signals": [
+      "unfamiliar_device",
+      "unfamiliar_location",
+      "suspicious_login"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "google_workspace_login_attempts_01",
+    "text": "Google Workspace Admin reporting includes suspicious logins and associated challenge types such as Google prompt, password, offline OTP, login location, and security key. This is useful for grounding step-up and challenge flows in admin-facing evidence during suspicious login review.",
+    "doc_type": "policy",
+    "source": "Google Workspace Admin",
+    "title": "User login attempts report",
+    "url": "https://support.google.com/a/answer/9039184?hl=en-GBOnce",
+    "section": "Suspicious login challenge types",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "google_workspace",
+      "admin",
+      "suspicious_logins",
+      "challenge_types"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "require_mfa",
+      "require_security_key",
+      "user_confirm"
+    ],
+    "signals": [
+      "suspicious_login",
+      "login_challenge",
+      "step_up_required"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "google_admin_protections_01",
+    "text": "Google Cloud guidance recommends separate dedicated super admin accounts for critical changes and the use of multiparty approval for sensitive admin actions. These controls justify stricter remediation and lower tolerance for anomalies on VIP or admin accounts compared with standard users.",
+    "doc_type": "policy",
+    "source": "Google Cloud",
+    "title": "Authentication and authorization guidelines",
+    "url": "https://docs.cloud.google.com/docs/security/gcmvsp/authentication-authorization",
+    "section": "Dedicated admin accounts and approvals",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "google_cloud",
+      "admin_accounts",
+      "vip",
+      "super_admin",
+      "multiparty_approval"
+    ],
+    "action_tags": [],
+    "candidate_actions": [
+      "require_security_key",
+      "escalate_review",
+      "block_or_lock"
+    ],
+    "signals": [
+      "admin_account",
+      "vip_account",
+      "high_privilege_login"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "google_security_keys_01",
+    "text": "Google Cloud documents security key enforcement for organizations and notes compatibility with the strongest account-protection modes. This supports policy logic that security keys should be preferred for privileged or high-risk users and when phishing resistance is needed.",
+    "doc_type": "policy",
+    "source": "Google Cloud",
+    "title": "Titan Security Key",
+    "url": "https://cloud.google.com/security/products/titan-security-key",
+    "section": "Security key enforcement",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "google_cloud",
+      "security_keys",
+      "phishing_resistant_mfa",
+      "admin_protection"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "require_security_key",
+      "require_mfa"
+    ],
+    "signals": [
+      "high_risk_user",
+      "admin_account",
+      "phishing_risk"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "auth0_attack_protection_01",
+    "text": "Auth0 documents layered login protections including Brute-Force Protection for repeated attacks on a single account and Suspicious IP Throttling for attacks across multiple accounts. This fits policies for both single-account repeated failures and distributed account-takeover attempts.",
+    "doc_type": "policy",
+    "source": "Auth0",
+    "title": "Auth0 login security",
+    "url": "https://auth0.com/platform/login-security",
+    "section": "Brute-force and suspicious IP controls",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "auth0",
+      "attack_protection",
+      "brute_force",
+      "suspicious_ip"
+    ],
+    "action_tags": [
+      "temporary_lock"
+    ],
+    "candidate_actions": [
+      "temporary_lock",
+      "rate_limit",
+      "captcha_or_challenge",
+      "monitor"
+    ],
+    "signals": [
+      "failed_attempts",
+      "brute_force",
+      "password_spray",
+      "suspicious_ip"
+    ],
+    "signal_tags": [
+      "failed_attempts"
+    ]
+  },
+  {
+    "chunk_id": "auth0_events_01",
+    "text": "Auth0 exposes attack-protection events such as blocked IP address, blocked account, and breached password detections during login, signup, or password recovery. These event types are suitable for evidence-based explanation and action mapping in suspicious login workflows.",
+    "doc_type": "policy",
+    "source": "Auth0",
+    "title": "View Attack Protection Log Events",
+    "url": "https://auth0.com/docs/secure/attack-protection/view-attack-protection-events",
+    "section": "Attack event types",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "auth0",
+      "attack_events",
+      "breached_password",
+      "blocked_account",
+      "blocked_ip"
+    ],
+    "action_tags": [
+      "force_password_reset",
+      "temporary_lock"
+    ],
+    "candidate_actions": [
+      "force_password_reset",
+      "temporary_lock",
+      "escalate_review"
+    ],
+    "signals": [
+      "blocked_ip",
+      "blocked_account",
+      "breached_password",
+      "password_recovery_risk"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "auth0_bot_detection_01",
+    "text": "Auth0 Bot Detection can require CAPTCHA or an equivalent challenge when a login is assessed as high risk. This supports deny-versus-challenge flows where the system should increase friction for suspicious traffic before moving to stronger remediation.",
+    "doc_type": "policy",
+    "source": "Auth0",
+    "title": "Auth0 Bot Detection",
+    "url": "https://auth0.com/docs/secure/attack-protection/bot-detection",
+    "section": "Challenge high-risk logins",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "auth0",
+      "bot_detection",
+      "challenge_flow",
+      "high_risk_login"
+    ],
+    "action_tags": [
+      "temporary_lock"
+    ],
+    "candidate_actions": [
+      "captcha_or_challenge",
+      "temporary_lock",
+      "monitor"
+    ],
+    "signals": [
+      "high_risk_login",
+      "automation",
+      "credential_stuffing"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "duo_policy_01",
+    "text": "Duo policy controls include risk-based authentication, trusted networks, and remembered-device behavior. These controls can lower friction on low-risk familiar device sign-ins while preserving stronger challenges for unknown devices or higher-risk conditions.",
+    "doc_type": "policy",
+    "source": "Duo",
+    "title": "Duo Administration Policy & Control",
+    "url": "https://duo.com/docs/policy",
+    "section": "Risk-based auth and remembered devices",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "duo",
+      "risk_based_auth",
+      "remembered_devices",
+      "trusted_networks"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "require_mfa",
+      "remember_device",
+      "allow_low_risk",
+      "challenge_high_risk"
+    ],
+    "signals": [
+      "new_device",
+      "known_device",
+      "trusted_network",
+      "session_risk"
+    ],
+    "signal_tags": [
+      "new_device"
+    ]
+  },
+  {
+    "chunk_id": "duo_risk_01",
+    "text": "Duo\u2019s guidance on MFA fatigue highlights device trust as an important control and notes that trusted-endpoint policies can block access from unmanaged devices. This is relevant when suspicious sign-ins come from new or unmanaged endpoints even if credentials or a second factor may have been exposed.",
+    "doc_type": "policy",
+    "source": "Duo",
+    "title": "Duo MFA fatigue guidance",
+    "url": "https://duo.com/blog/mfa-fatigue-what-is-it-how-to-respond",
+    "section": "Device trust and blocking unmanaged devices",
+    "source_type": "public_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "duo",
+      "device_trust",
+      "mfa_fatigue",
+      "trusted_endpoints"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "block_or_lock",
+      "require_mfa",
+      "escalate_review"
+    ],
+    "signals": [
+      "new_device",
+      "unmanaged_device",
+      "mfa_fatigue",
+      "compromised_credentials"
+    ],
+    "signal_tags": [
+      "new_device"
+    ]
+  },
+  {
+    "chunk_id": "internal_runbook_placeholder_01",
+    "text": "Populate from internal runbooks: analyst review steps, evidence checklist, lock-versus-reset thresholds, analyst notes template, user-confirmation flow, and escalation conditions. This record is a placeholder so Codex can keep the schema stable until real internal SOP text is added.",
+    "doc_type": "policy",
+    "source": "Internal",
+    "title": "Internal suspicious login SOP placeholder",
+    "url": "internal://suspicious-login-sop",
+    "section": "Runbook sections to populate",
+    "source_type": "internal_policy",
+    "risk_level": null,
+    "risk_level_hint": "variable",
+    "retrieval_tags": [
+      "internal",
+      "runbook",
+      "sop",
+      "placeholder"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "force_password_reset",
+      "temporary_lock"
+    ],
+    "candidate_actions": [
+      "confirm_safe",
+      "require_mfa",
+      "force_password_reset",
+      "temporary_lock",
+      "escalate_review"
+    ],
+    "signals": [
+      "suspicious_login",
+      "analyst_review"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "internal_vip_placeholder_01",
+    "text": "Populate from internal policy: stricter handling for privileged accounts, required phishing-resistant MFA, shorter tolerances for anomalous sign-ins, required approvals, and exception rules for break-glass or admin accounts.",
+    "doc_type": "policy",
+    "source": "Internal",
+    "title": "Internal VIP and admin exception policy placeholder",
+    "url": "internal://vip-admin-exceptions",
+    "section": "VIP/admin handling",
+    "source_type": "internal_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "internal",
+      "vip",
+      "admin",
+      "exceptions",
+      "placeholder"
+    ],
+    "action_tags": [],
+    "candidate_actions": [
+      "require_security_key",
+      "block_or_lock",
+      "escalate_review"
+    ],
+    "signals": [
+      "admin_account",
+      "vip_account",
+      "high_privilege_login"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "internal_vpn_placeholder_01",
+    "text": "Populate from internal guidance on enterprise VPN egress ranges, roaming users, travel exceptions, and what evidence should downgrade a false positive for anonymous IP or impossible-travel detections.",
+    "doc_type": "policy",
+    "source": "Internal",
+    "title": "Internal VPN false-positive handling placeholder",
+    "url": "internal://vpn-false-positives",
+    "section": "Enterprise VPN and travel exceptions",
+    "source_type": "internal_policy",
+    "risk_level": null,
+    "risk_level_hint": "medium",
+    "retrieval_tags": [
+      "internal",
+      "vpn",
+      "false_positive",
+      "travel_exception",
+      "placeholder"
+    ],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [
+      "allow_low_risk",
+      "require_mfa",
+      "analyst_review"
+    ],
+    "signals": [
+      "anonymous_ip",
+      "vpn",
+      "impossible_travel"
+    ],
+    "signal_tags": [
+      "vpn_or_tor",
+      "impossible_travel"
+    ]
+  },
+  {
+    "chunk_id": "internal_session_placeholder_01",
+    "text": "Populate from internal rules defining when to revoke active sessions, sign out all devices, invalidate remembered-device trust, or require step-up after password, email, or MFA changes.",
+    "doc_type": "policy",
+    "source": "Internal",
+    "title": "Internal session revocation rules placeholder",
+    "url": "internal://session-revocation-rules",
+    "section": "Session handling",
+    "source_type": "internal_policy",
+    "risk_level": null,
+    "risk_level_hint": "high",
+    "retrieval_tags": [
+      "internal",
+      "session_revocation",
+      "device_trust",
+      "placeholder"
+    ],
+    "action_tags": [
+      "require_mfa",
+      "force_password_reset"
+    ],
+    "candidate_actions": [
+      "revoke_sessions",
+      "reauthenticate",
+      "force_password_reset"
+    ],
+    "signals": [
+      "password_change",
+      "email_change",
+      "mfa_change",
+      "risky_login"
+    ],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "case-001",
+    "text": "Case summary: New device from a familiar city with repeated failed attempts. Decision: require_mfa Outcome: User completed MFA and confirmed the sign-in was legitimate.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "title": null,
+    "url": null,
+    "section": null,
+    "source_type": null,
+    "risk_level": "medium",
+    "risk_level_hint": null,
+    "retrieval_tags": [],
+    "action_tags": [
+      "require_mfa"
+    ],
+    "candidate_actions": [],
+    "signals": [],
+    "signal_tags": [
+      "new_device",
+      "failed_attempts"
+    ]
+  },
+  {
+    "chunk_id": "case-002",
+    "text": "Case summary: Impossible travel and VPN traffic were detected during a successful login. Decision: temporary_lock Outcome: Account was contained pending ownership verification.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "title": null,
+    "url": null,
+    "section": null,
+    "source_type": null,
+    "risk_level": "critical",
+    "risk_level_hint": null,
+    "retrieval_tags": [],
+    "action_tags": [
+      "temporary_lock"
+    ],
+    "candidate_actions": [],
+    "signals": [],
+    "signal_tags": [
+      "impossible_travel",
+      "vpn_or_tor",
+      "new_location"
+    ]
+  },
+  {
+    "chunk_id": "case-003",
+    "text": "Case summary: Password reset occurred shortly before a login from a new location. Decision: force_password_reset Outcome: User re-established credentials and no further abuse was observed.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "title": null,
+    "url": null,
+    "section": null,
+    "source_type": null,
+    "risk_level": "medium",
+    "risk_level_hint": null,
+    "retrieval_tags": [],
+    "action_tags": [
+      "force_password_reset"
+    ],
+    "candidate_actions": [],
+    "signals": [],
+    "signal_tags": [
+      "password_reset_before_login",
+      "new_location"
+    ]
+  },
+  {
+    "chunk_id": "case-004",
+    "text": "Case summary: MFA disable attempt followed a suspicious login with new device telemetry. Decision: escalate Outcome: Security analyst reviewed and blocked post-login abuse.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "title": null,
+    "url": null,
+    "section": null,
+    "source_type": null,
+    "risk_level": "critical",
+    "risk_level_hint": null,
+    "retrieval_tags": [],
+    "action_tags": [
+      "escalate"
+    ],
+    "candidate_actions": [],
+    "signals": [],
+    "signal_tags": [
+      "mfa_disable_attempt",
+      "new_device",
+      "vpn_or_tor"
+    ]
+  },
+  {
+    "chunk_id": "case-005",
+    "text": "Case summary: Low-friction travel with known device but abnormal login hour. Decision: allow Outcome: No malicious activity observed.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "title": null,
+    "url": null,
+    "section": null,
+    "source_type": null,
+    "risk_level": "low",
+    "risk_level_hint": null,
+    "retrieval_tags": [],
+    "action_tags": [
+      "allow"
+    ],
+    "candidate_actions": [],
+    "signals": [],
+    "signal_tags": [
+      "unusual_login_time"
+    ]
+  }
+]

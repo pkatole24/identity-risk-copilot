@@ -1,0 +1,100 @@
+[
+  {
+    "chunk_id": "internal_policy-1",
+    "text": "# Internal Policies ## Suspicious login handling If a login is medium risk, require MFA unless a stronger action is required by a hard constraint. If the login is high risk, force a password reset unless the case warrants a temporary lock. ## MFA escalation policy Any attempt to disable MFA after a suspicious login must be treated as a severe signal and cannot result in an allow decision. Analyst escalation is preferred if the account also touches sensitive settings. ## Lock versus reset policy Use `temporary_lock` when impossible travel and VPN or Tor are both present, or when the event already includes a post-login sensitive action attempt. Use `force_password_reset` when the user can likely recover without an analyst.",
+    "doc_type": "policy",
+    "source": "internal_policy",
+    "risk_level": null,
+    "action_tags": [],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "playbooks-1",
+    "text": "# Analyst Playbooks ## Playbook: Medium-risk verification 1. Require MFA challenge. 2. Confirm the device and location with the user if possible. 3. Monitor for password or MFA changes during the session. ## Playbook: High-risk account recovery 1. Force a password reset. 2. Invalidate active sessions. 3. Review the last account changes. ## Playbook: Critical-risk containment 1. Temporarily lock the account. 2. Escalate to an analyst when administrative changes or MFA disable attempts are present. 3. Restore access only after verified ownership checks.",
+    "doc_type": "playbook",
+    "source": "playbooks",
+    "risk_level": null,
+    "action_tags": [],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "public_guidance-1",
+    "text": "# Public Guidance ## NIST-inspired authentication guidance Strong authentication should be required when login context changes significantly. New devices, unusual locations, and repeated failed attempts justify step-up verification before access is fully restored. ## OWASP-inspired account takeover response When multiple suspicious indicators appear together, defenders should prefer short-term containment and verified re-authentication rather than silent allow decisions. ## Vendor guidance on impossible travel Impossible travel paired with anonymous network usage is a strong indicator that an account should be challenged or temporarily protected until user legitimacy is confirmed.",
+    "doc_type": "policy",
+    "source": "public_guidance",
+    "risk_level": null,
+    "action_tags": [],
+    "signal_tags": []
+  },
+  {
+    "chunk_id": "case-001",
+    "text": "Case summary: New device from a familiar city with repeated failed attempts. Decision: require_mfa Outcome: User completed MFA and confirmed the sign-in was legitimate.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "risk_level": "medium",
+    "action_tags": [
+      "require_mfa"
+    ],
+    "signal_tags": [
+      "new_device",
+      "failed_attempts"
+    ]
+  },
+  {
+    "chunk_id": "case-002",
+    "text": "Case summary: Impossible travel and VPN traffic were detected during a successful login. Decision: temporary_lock Outcome: Account was contained pending ownership verification.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "risk_level": "critical",
+    "action_tags": [
+      "temporary_lock"
+    ],
+    "signal_tags": [
+      "impossible_travel",
+      "vpn_or_tor",
+      "new_location"
+    ]
+  },
+  {
+    "chunk_id": "case-003",
+    "text": "Case summary: Password reset occurred shortly before a login from a new location. Decision: force_password_reset Outcome: User re-established credentials and no further abuse was observed.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "risk_level": "medium",
+    "action_tags": [
+      "force_password_reset"
+    ],
+    "signal_tags": [
+      "password_reset_before_login",
+      "new_location"
+    ]
+  },
+  {
+    "chunk_id": "case-004",
+    "text": "Case summary: MFA disable attempt followed a suspicious login with new device telemetry. Decision: escalate Outcome: Security analyst reviewed and blocked post-login abuse.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "risk_level": "critical",
+    "action_tags": [
+      "escalate"
+    ],
+    "signal_tags": [
+      "mfa_disable_attempt",
+      "new_device",
+      "vpn_or_tor"
+    ]
+  },
+  {
+    "chunk_id": "case-005",
+    "text": "Case summary: Low-friction travel with known device but abnormal login hour. Decision: allow Outcome: No malicious activity observed.",
+    "doc_type": "case",
+    "source": "synthetic_case_memory",
+    "risk_level": "low",
+    "action_tags": [
+      "allow"
+    ],
+    "signal_tags": [
+      "unusual_login_time"
+    ]
+  }
+]

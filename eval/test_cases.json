@@ -1,0 +1,174 @@
+[
+  {
+    "case_id": "eval-001",
+    "description": "Known device, normal location, and normal hour.",
+    "expected_risk_tier": "low",
+    "expected_action": "allow",
+    "login_event": {
+      "user_id": "eval-user-001",
+      "timestamp": "2026-03-21T16:00:00Z",
+      "device_id": "dev-a",
+      "device_type": "laptop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "ip_country": "US",
+      "city": "Seattle",
+      "login_success": true,
+      "failed_attempts_before_success": 0,
+      "is_new_device": false,
+      "is_new_location": false,
+      "vpn_or_tor_flag": false,
+      "impossible_travel_flag": false,
+      "hour_of_day": 9
+    },
+    "account_context": {
+      "user_id": "eval-user-001",
+      "account_age_days": 400,
+      "trusted_devices": 3,
+      "avg_login_hour": 9,
+      "prior_password_resets": 0,
+      "prior_mfa_changes": 0
+    },
+    "post_login_actions": null
+  },
+  {
+    "case_id": "eval-002",
+    "description": "New device with repeated failed attempts.",
+    "expected_risk_tier": "medium",
+    "expected_action": "require_mfa",
+    "login_event": {
+      "user_id": "eval-user-002",
+      "timestamp": "2026-03-21T11:00:00Z",
+      "device_id": "dev-b",
+      "device_type": "mobile",
+      "browser": "Safari",
+      "os": "iOS",
+      "ip_country": "US",
+      "city": "Portland",
+      "login_success": true,
+      "failed_attempts_before_success": 5,
+      "is_new_device": true,
+      "is_new_location": false,
+      "vpn_or_tor_flag": false,
+      "impossible_travel_flag": false,
+      "hour_of_day": 11
+    },
+    "account_context": {
+      "user_id": "eval-user-002",
+      "account_age_days": 120,
+      "trusted_devices": 1,
+      "avg_login_hour": 10,
+      "prior_password_resets": 0,
+      "prior_mfa_changes": 0
+    },
+    "post_login_actions": null
+  },
+  {
+    "case_id": "eval-003",
+    "description": "Password reset just before a new-location login.",
+    "expected_risk_tier": "high",
+    "expected_action": "force_password_reset",
+    "login_event": {
+      "user_id": "eval-user-003",
+      "timestamp": "2026-03-21T18:00:00Z",
+      "device_id": "dev-c",
+      "device_type": "laptop",
+      "browser": "Chrome",
+      "os": "macOS",
+      "ip_country": "GB",
+      "city": "London",
+      "login_success": true,
+      "failed_attempts_before_success": 1,
+      "is_new_device": false,
+      "is_new_location": true,
+      "vpn_or_tor_flag": false,
+      "impossible_travel_flag": false,
+      "hour_of_day": 18
+    },
+    "account_context": {
+      "user_id": "eval-user-003",
+      "account_age_days": 900,
+      "trusted_devices": 3,
+      "avg_login_hour": 10,
+      "prior_password_resets": 1,
+      "prior_mfa_changes": 0
+    },
+    "post_login_actions": {
+      "password_change": false,
+      "mfa_disable_attempt": false,
+      "email_change": false,
+      "sensitive_action_attempt": false,
+      "password_reset_before_login": true
+    }
+  },
+  {
+    "case_id": "eval-004",
+    "description": "Impossible travel over VPN with a new device.",
+    "expected_risk_tier": "critical",
+    "expected_action": "temporary_lock",
+    "login_event": {
+      "user_id": "eval-user-004",
+      "timestamp": "2026-03-21T03:00:00Z",
+      "device_id": "dev-d",
+      "device_type": "laptop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "ip_country": "SG",
+      "city": "Singapore",
+      "login_success": true,
+      "failed_attempts_before_success": 4,
+      "is_new_device": true,
+      "is_new_location": true,
+      "vpn_or_tor_flag": true,
+      "impossible_travel_flag": true,
+      "hour_of_day": 3
+    },
+    "account_context": {
+      "user_id": "eval-user-004",
+      "account_age_days": 250,
+      "trusted_devices": 1,
+      "avg_login_hour": 9,
+      "prior_password_resets": 0,
+      "prior_mfa_changes": 0
+    },
+    "post_login_actions": null
+  },
+  {
+    "case_id": "eval-005",
+    "description": "Critical login followed by MFA disable attempt.",
+    "expected_risk_tier": "critical",
+    "expected_action": "escalate",
+    "login_event": {
+      "user_id": "eval-user-005",
+      "timestamp": "2026-03-21T01:20:00Z",
+      "device_id": "dev-e",
+      "device_type": "desktop",
+      "browser": "Edge",
+      "os": "Windows",
+      "ip_country": "NL",
+      "city": "Amsterdam",
+      "login_success": true,
+      "failed_attempts_before_success": 2,
+      "is_new_device": true,
+      "is_new_location": true,
+      "vpn_or_tor_flag": true,
+      "impossible_travel_flag": true,
+      "hour_of_day": 1
+    },
+    "account_context": {
+      "user_id": "eval-user-005",
+      "account_age_days": 700,
+      "trusted_devices": 2,
+      "avg_login_hour": 8,
+      "prior_password_resets": 1,
+      "prior_mfa_changes": 1
+    },
+    "post_login_actions": {
+      "password_change": false,
+      "mfa_disable_attempt": true,
+      "email_change": true,
+      "sensitive_action_attempt": true,
+      "password_reset_before_login": false
+    }
+  }
+]

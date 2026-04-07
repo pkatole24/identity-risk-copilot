@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "case-001",
+    "summary": "New device from a familiar city with repeated failed attempts.",
+    "signals": ["new_device", "failed_attempts"],
+    "risk_level": "medium",
+    "decision": "require_mfa",
+    "outcome": "User completed MFA and confirmed the sign-in was legitimate.",
+    "source": "synthetic_case_memory"
+  },
+  {
+    "case_id": "case-002",
+    "summary": "Impossible travel and VPN traffic were detected during a successful login.",
+    "signals": ["impossible_travel", "vpn_or_tor", "new_location"],
+    "risk_level": "critical",
+    "decision": "temporary_lock",
+    "outcome": "Account was contained pending ownership verification.",
+    "source": "synthetic_case_memory"
+  },
+  {
+    "case_id": "case-003",
+    "summary": "Password reset occurred shortly before a login from a new location.",
+    "signals": ["password_reset_before_login", "new_location"],
+    "risk_level": "medium",
+    "decision": "force_password_reset",
+    "outcome": "User re-established credentials and no further abuse was observed.",
+    "source": "synthetic_case_memory"
+  },
+  {
+    "case_id": "case-004",
+    "summary": "MFA disable attempt followed a suspicious login with new device telemetry.",
+    "signals": ["mfa_disable_attempt", "new_device", "vpn_or_tor"],
+    "risk_level": "critical",
+    "decision": "escalate",
+    "outcome": "Security analyst reviewed and blocked post-login abuse.",
+    "source": "synthetic_case_memory"
+  },
+  {
+    "case_id": "case-005",
+    "summary": "Low-friction travel with known device but abnormal login hour.",
+    "signals": ["unusual_login_time"],
+    "risk_level": "low",
+    "decision": "allow",
+    "outcome": "No malicious activity observed.",
+    "source": "synthetic_case_memory"
+  }
+]
+

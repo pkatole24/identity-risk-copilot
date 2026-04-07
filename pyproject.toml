@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "identity-risk-copilot"
+version = "0.1.0"
+description = "Agentic identity risk copilot for suspicious login detection and account protection."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Codex" }
+]
+dependencies = [
+  "faiss-cpu>=1.8.0",
+  "langgraph>=0.2.56",
+  "numpy>=2.1.0",
+  "openai>=1.51.0",
+  "pandas>=2.2.3",
+  "pydantic>=2.9.2",
+  "pydantic-settings>=2.5.2",
+  "scikit-learn>=1.5.2",
+  "python-dotenv>=1.0.1",
+  "streamlit>=1.39.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.3",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "src",
+]
+testpaths = [
+  "tests",
+]
+addopts = "-p no:cacheprovider"
