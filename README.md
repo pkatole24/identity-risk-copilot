@@ -1,14 +1,17 @@
 # Identity Risk Copilot
 
-Identity Risk Copilot is a local-first Python prototype for suspicious login triage. It combines deterministic risk scoring, policy-aware retrieval, policy-constrained action selection, and analyst-facing explanations in a Streamlit interface.
+Identity Risk Copilot is a local-first Python prototype for suspicious login triage. It combines hybrid risk scoring (deterministic rules + ML), policy-aware retrieval, policy-constrained action selection, and analyst-facing explanations in a Streamlit interface.
 
 ## What is included
 
 - Deterministic risk engine for suspicious login and account takeover signals
-- Provider-agnostic model layer with a mock provider and OpenAI adapter
+- AI-first provider layer with local Ollama default plus OpenAI and mock adapters
 - Local vector retrieval with FAISS-first behavior and a NumPy fallback
+- Default retrieval uses expanded in-repo JSONL KB and expanded local vector index assets
 - JSONL knowledge-base assets include prototype/demo policy records and placeholder-style entries for local testing and retrieval evaluation
 - LangGraph workflow with a sequential fallback for constrained environments
+- LLM-ranked action proposals with policy post-validation and deterministic fallback
+- Structured explanation outputs with evidence-for/against and missing-information fields
 - Seeded policies, case memory, synthetic login data, and evaluation scenarios
 - Streamlit analyst UI, CLI entrypoint, and evaluation helpers
 
@@ -46,7 +49,7 @@ Alternative:
 conda env create --file environment.yml --prefix .conda
 ```
 
-3. Copy `.env.example` to `.env`.
+3. Create a local `.env` file with provider settings (example below uses Ollama defaults).
 
 ## Local OSS model setup (Ollama)
 
@@ -93,7 +96,7 @@ If Ollama is unavailable, the app falls back to template explanations and contin
 
 ## Design notes
 
-- Risk scores and tiers come from deterministic rules, not the LLM.
+- Risk scoring is hybrid (deterministic rules + ML), while the LLM assists decision ranking and explanation generation under policy guardrails.
 - Retrieval provides policy and precedent context for decisioning and explanation.
 - The decision layer always enforces hard policy constraints before choosing an action.
 - Analyst overrides are stored under `data/overrides/` for later case-memory expansion.
